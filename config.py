@@ -8,7 +8,7 @@ from src.game_launcher import get_game_launch_arguments
 from src.task.process_feature import process_feature
 from src.task.task_icons import task_icon
 
-version = "v3.8.6-rc.1"
+version = "v3.8.17-alpha.1"
 
 
 def _find_most_recently_run_pc_exe():
@@ -227,10 +227,17 @@ config = {
         'check_night_light': True,
         'force_no_night_light': False,
     },
+    # Optional: run the PC game in a Windows child session so tasks never move the
+    # user's own mouse or keyboard. Uses the 'windows' settings above to find the game.
+    'child_session': {
+        'resolution': (1920, 1080),
+        'nick': 'Wuthering Waves (Child Session)',
+    },
     'browser': {
         'url': 'https://mc.kurogames.com/cloud/#/',
         'resolution': (1920, 1080),
         'channels': ['msedge', 'chrome', 'chromium'],
+        'capture': 'webrtc',
         # Keep SDR video in the compositor; direct video overlays clip WGC colors on HDR displays.
         'args': ['--webrtc-ip-handling-policy=default', '--force-color-profile=srgb',
                  '--disable-direct-composition'],
@@ -280,14 +287,15 @@ config = {
     'launcher_error_log_file': 'logs/launcher_error.log',
     'version': version,
     'onetime_tasks': [  # tasks to execute
+        ["src.task.DailyTask", "DailyTask"],
         ["src.task.GalGameTask", "GalGameTask"],
         ["src.task.RahaiBlocksTask", "RahaiBlocksTask"],
-        ["src.task.DailyTask", "DailyTask"],
         ["src.task.FarmEchoTask", "FarmEchoTask"],
         ["src.task.NightmareNestTask", "NightmareNestTask"],
         ["src.task.TacetTask", "TacetTask"],
         ["src.task.ForgeryTask", "ForgeryTask"],
         ["src.task.SimulationTask", "SimulationTask"],
+        ["src.task.CultivationTask", "CultivationTask"],
         ["src.task.MultiAccountDailyTask", "MultiAccountDailyTask"],
         ["src.task.MultiAccountConfigTask", "MultiAccountConfigTask"],
         ["src.task.MergeEchoTask", "MergeEchoTask"],
