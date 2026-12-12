@@ -94,6 +94,7 @@ class DailyTask(EchoBoxMixin, WWOneTimeTask, BaseCombatTask):
         self.logged_in = False
         self.ensure_main(time_out=180)
         self.leave_realm_after_login()
+        self.redeem_codes_once()
 
         used_stamina, daily_reward_ready = self.open_daily()
         need_stamina = not daily_reward_ready and used_stamina < 180
